@@ -63,7 +63,73 @@ Global options:
     --version    Print the current version.
 Available commands: ...
 ```
+:::note
+🔴 Problème rencontré
 
+Après l’installation de Mason CLI avec Dart, si la commande mason n’est pas reconnue par le terminal, même si l’installation s’est déroulée sans erreur.
+
+```bash
+mason: command not found
+
+Ou avertissement indiquant que ~/.pub-cache/bin n’est pas dans le PATH
+```
+:::
+
+✅ Solution sur Ubuntu / Linux
+
+1️⃣ Ajouter Dart au PATH
+
+Dans le terminal :
+```bash
+echo 'export PATH="$PATH:$HOME/.pub-cache/bin"' >> ~/.bashrc
+```
+:::note
+
+(Si tu utilises zsh, remplacer .bashrc par .zshrc)
+:::
+
+2️⃣ Recharger la configuration
+
+```bash
+source ~/.bashrc
+```
+3️⃣ Vérification
+
+```bash
+mason --version
+```
+✅ Solution sur Windows
+
+1️⃣ Récupérer le chemin Dart
+
+Chemin par défaut :
+```bash
+C:\Users\<NomUtilisateur>\AppData\Local\Pub\Cache\bin
+```
+
+2️⃣ Ajouter au PATH
+
+```bash
+Win + R → sysdm.cpl
+
+Onglet Avancé
+
+Variables d’environnement
+
+Dans Variables utilisateur → sélectionner Path
+
+Modifier → Nouveau
+
+Coller le chemin ci-dessus
+
+OK → OK → OK
+```
+:::note
+3️⃣ Redémarrer le terminal (important)
+
+4️⃣ Vérification
+mason --version
+:::
 [dart_installation_link]: https://dart.dev/get-dart
 [homebrew_link]: https://brew.sh
 [mason_cli_link]: https://github.com/felangel/mason/tree/master/packages/mason_cli
